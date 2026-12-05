@@ -71,6 +71,13 @@ def main():
 		help='Disable logging to console',
 		default=False,
 	)
+	parser.add_argument(
+		'--playlist',
+		dest='playlist',
+		type=str,
+		help='Playlist filename',
+		default='playlist-party.json'
+	)
 	parser.set_defaults(opc_input=True, server_port=1977)
 	args = parser.parse_args()
 
@@ -94,7 +101,7 @@ def main():
 	logger.info("Start")
 	
 	config_dir = get_config_dir()
-	playlist = Playlist(config_dir, args.processor_name)
+	playlist = Playlist(config_dir, args.playlist, args.processor_name)
 	layout = Layout(config_dir)
 
 	show = Controller(playlist)

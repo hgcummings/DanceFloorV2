@@ -44,7 +44,7 @@ http://localhost:1977
 
 From a machine on the same network as the dancefloor itself:
 
-``python floor/run-show.py --network --network_port 50888 --devserver --noconsole``
+``python floor/run-show.py --network --network_port 50888 --devserver``
 
 The dancefloor is no longer on any internal network in the office, so it's best to just directly connect to the network switch at the bottom of the dancefloor (with a suitably long network cable).
 

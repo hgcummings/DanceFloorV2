@@ -7,7 +7,7 @@ logger = logging.getLogger('playlist')
 
 class Playlist(object):
 
-    def __init__(self, config_dir='', processor=None):
+    def __init__(self, config_dir, playlist_name, processor=None):
         # The index into the queue array
         self.position = None
         # Time when the playlist should auto advance.
@@ -20,7 +20,7 @@ class Playlist(object):
         if processor:
             self.append(name=processor)
         else:
-            filename = config_dir + "/playlist-panto.json"
+            filename = config_dir + "/" + playlist_name
             with open(filename) as json_data:
                 items = json.load(json_data).get('queue', [])
                 for item in items:
